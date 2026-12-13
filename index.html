@@ -171,12 +171,24 @@ async function loadPrayer(lat,lon,label){
  }catch(e){$("times").textContent=e.message+"؛ تحقق من اتصال الإنترنت وحاول مجدداً."}
 }
 function getLocation(){
- if(!navigator.geolocation){$("location").textContent="المتصفح لا يدعم تحديد الموقع.";return}
- $("location").textContent="بانتظار إذن الموقع...";
- navigator.geolocation.getCurrentPosition(pos=>{
-  locationCoords={lat:pos.coords.latitude,lon:pos.coords.longitude};
-  loadPrayer(locationCoords.lat,locationCoords.lon,"موقعك الحالي");calculateQibla(locationCoords.lat,locationCoords.lon);
- },err=>{$("location").textContent=err.code===1?"لم تسمح بالوصول إلى الموقع. يمكنك السماح من إعدادات المتصفح.":"تعذر تحديد الموقع؛ تحقق من GPS وحاول مجدداً."},{enableHighAccuracy:true,timeout:15000,maximumAge:300000});
+  $("location").textContent = "جارٍ التحديد عبر شبكة الهاتف...";
+  $("times").textContent = "جارٍ تحميل المواقيت...";
+
+  fetch("https://ipapi.co/json/")
+    .then(r => r.json())
+    .then(d => {
+      if(d && d.latitude && d.longitude){
+        // هيشتغل في السويس والإسكندرية والعريش وأسيوط - من شبكة الموبايل من غير إذن GPS
+        loadPrayer(d.latitude, d.longitude, d.city + " - " + d.country_name);
+      } else {
+        $("location").textContent = "تعذر التحديد، جاري عرض مواقيت القاهرة";
+        loadPrayer(30.0444, 31.2357, "القاهرة");
+      }
+    })
+    .catch(() => {
+      $("location").textContent = "تعذر التحديد عبر الشبكة";
+      $("times").textContent = "تحقق من النت وحاول مجدداً";
+    });
 }
 $("locate").addEventListener("click",getLocation);$("qiblaLocate").addEventListener("click",getLocation);
 function calculateQibla(lat,lon){
