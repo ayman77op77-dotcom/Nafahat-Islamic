@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نفحات إسلامية</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#04301f;color:#fff;text-align:center;padding-bottom:90px}
+.header{background:linear-gradient(#0a5a3a,#04301f);padding:22px 12px;border:3px solid #d4af37;border-radius:0 0 25px 25px}
+.header h1{color:#f5d76e;font-size:34px;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:12px}
+.card{background:#053a26;border:2px solid #d4af37;border-radius:15px;padding:16px 5px;cursor:pointer}
+.card div{font-size:32px} .card b{font-size:15px}
+.page{display:none;padding:15px;text-align:right} .page.active{display:block}
+.item{background:#fff;color:#222;border-radius:12px;padding:14px;margin:10px 0;line-height:1.8}
+button{background:#d4af37;border:0;padding:13px;border-radius:25px;font-weight:bold;width:100%;font-size:17px;margin-top:8px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#021f14;display:flex;border-top:2px solid #d4af37;padding:10px}
+.bottom div{flex:1;cursor:pointer;font-size:14px}
+#counter{font-size:70px;text-align:center}
+.footer{background:#021f14;border:2px solid #d4af37;margin:12px;border-radius:15px;padding:14px}
+</style>
+</head>
+<body>
+<div id="home">
+<div class="header"><h1>نفحات إسلامية</h1><p>عبادة • ذكر • قرآن • طمأنينة</p></div>
+<div style="padding:10px">رمضان 1448هـ / 2027م - يعمل دون إنترنت</div>
+<div class="grid">
+<div class="card" onclick="openPage('prayer')"><div>🕌</div><b>مواقيت الصلاة</b></div>
+<div class="card" onclick="openPage('azkar')"><div>📿</div><b>الأذكار والأدعية</b></div>
+<div class="card" onclick="openPage('quran')"><div>📖</div><b>القرآن الكريم</b></div>
+<div class="card" onclick="openPage('emsakya')"><div>📅</div><b>الإمساكية</b></div>
+<div class="card" onclick="openPage('audio')"><div>🎧</div><b>التلاوات الصوتية</b></div>
+<div class="card" onclick="openPage('qibla')"><div>🧭</div><b>القبلة والاتجاه</b></div>
+</div>
+<div class="footer"><b>إعداد وتطوير ❤️ ايمن احميد</b><p>عملٌ تقنيٌ ابتغاء النفع، وصدقةٌ جاريةٌ بإذن الله</p></div>
+</div>
+
+<div id="prayer" class="page"><h2>مواقيت الصلاة - العريش</h2><div class="item">الفجر: 5:02 ص</div><div class="item">الشروق: 6:30 ص</div><div class="item">الظهر: 12:00 م</div><div class="item">العصر: 3:15 م</div><div class="item">المغرب: 5:45 م</div><div class="item">العشاء: 7:05 م</div><button onclick="back()">رجوع</button></div>
+
+<div id="azkar" class="page"><h2>الأذكار والأدعية</h2><div class="item"><b>آية الكرسي</b><p>اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ</p><button onclick="this.innerText='تم ✓'">تم القراءة</button></div><div class="item"><b>سورة الإخلاص - 3 مرات</b><p>قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ</p><button onclick="this.innerText='تم ✓'">تم القراءة</button></div><div class="item"><b>دعاء الصباح</b><p>اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور</p></div><button onclick="back()">رجوع</button></div>
+
+<div id="quran" class="page"><h2>القرآن الكريم</h2><div class="item"><b>سورة الفاتحة</b><p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ، الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ...</p></div><div class="item"><b>سورة الإخلاص</b><p>قُلْ هُوَ اللَّهُ أَحَدٌ...</p></div><button onclick="back()">رجوع</button></div>
+
+<div id="emsakya" class="page"><h2>إمساكية رمضان 1448هـ</h2><div class="item">1 رمضان - إمساك 4:50 - إفطار 5:45</div><div class="item">2 رمضان - إمساك 4:49 - إفطار 5:46</div><p>العد التنازلي للإفطار: <b id="countdown">--:--:--</b></p><button onclick="back()">رجوع</button></div>
+
+<div id="audio" class="page"><h2>التلاوات الصوتية</h2><div class="item"><b>مشاري العفاسي - الفاتحة</b><p>يعمل بعد تنزيلها مرة واحدة</p></div><button onclick="back()">رجوع</button></div>
+
+<div id="qibla" class="page"><h2>القبلة</h2><div class="item" style="text-align:center"><div style="font-size:60px">🧭</div><p>اتجاه القبلة من العريش: 136 درجة جنوب شرق</p></div><button onclick="back()">رجوع</button></div>
+
+<div id="tasbihPage" class="page"><h2>المسبحة الإلكترونية</h2><div class="item" style="text-align:center"><p id="zekr">سبحان الله</p><div id="counter">0</div><button onclick="count()">اضغط للتسبيح</button><button onclick="changeZekr('الحمد لله')">الحمد لله</button><button onclick="changeZekr('الله أكبر')">الله أكبر</button></div><button onclick="back()">رجوع</button></div>
+
+<div class="bottom"><div onclick="back()">🏠<br>الرئيسية</div><div onclick="openPage('azkar')">⭐<br>المفضلة</div><div onclick="openPage('tasbihPage')">📿<br>السبحة</div><div onclick="openPage('prayer')">⋮<br>المزيد</div></div>
+
+<script>
+let c=parseInt(localStorage.getItem('tasbih')||'0'); document.getElementById('counter').innerText=c;
+function count(){c++;document.getElementById('counter').innerText=c;localStorage.setItem('tasbih',c)}
+function changeZekr(z){document.getElementById('zekr').innerText=z}
+function openPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function back(){document.getElementById('home').style.display='block';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))}
+function updateCount(){let now=new Date();let iftar=new Date();iftar.setHours(17,45,0,0);let diff=iftar-now;if(diff<0)diff=0;let h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);document.getElementById('countdown').innerText=h+':'+m+':'+s} setInterval(updateCount,1000); updateCount();
+</script>
+</body>
+</html>
